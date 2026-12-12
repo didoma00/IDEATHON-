@@ -1,0 +1,6 @@
+{
+  "name": "SmartShield IDE",
+  "description": "Closed-loop Red & Blue Team security orchestration workbench with StackStorm Orquesta workflows, human-in-the-loop rule approval, custom tool pack generator, and verified executive proof reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Any Tool Wizard — SmartShield IDE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f0e578a7c87d2add===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ACC7FF',
+        'on-primary': '#002F68',
+        'primary-container': '#498FFF',
+        'on-primary-container': '#001B42',
+        'secondary': '#67DF70',
+        'on-secondary': '#00390D',
+        'secondary-container': '#27A640',
+        'on-secondary-container': '#001A03',
+        'tertiary': '#D5BBFF',
+        'on-tertiary': '#41008B',
+        'tertiary-container': '#A875FC',
+        'on-tertiary-container': '#270059',
+        'error': '#FFB4AC',
+        'on-error': '#690007',
+        'error-container': '#93000D',
+        'on-error-container': '#FFDAD6',
+        'warning': '#FABC45',
+        'on-warning': '#422C00',
+        'warning-container': '#5F4100',
+        'on-warning-container': '#FFDEAA',
+        'background': '#131313',
+        'on-background': '#E5E2E1',
+        'surface': '#131313',
+        'surface-dim': '#131313',
+        'surface-bright': '#393939',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1B1B1C',
+        'surface-container': '#202020',
+        'surface-container-high': '#2A2A2A',
+        'surface-container-highest': '#353535',
+        'on-surface': '#E5E2E1',
+        'surface-variant': '#414754',
+        'on-surface-variant': '#C1C6D6',
+        'outline': '#8B909F',
+        'outline-variant': '#414754',
+        'inverse-surface': '#E5E2E1',
+        'inverse-on-surface': '#303030',
+        'inverse-primary': '#005BBF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- VS Code Top Title Bar -->
+    <header class="flex items-center justify-between px-gutter-md py-gutter-xs bg-surface-container-lowest border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">shield_lock</span>
+          <span class="font-title text-title-sm text-on-surface">SmartShield IDE</span>
+        </div>
+        <span class="font-mono text-mono-sm text-outline hidden md:inline">el-bahdja-erp.dz (Staging)</span>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-gutter-sm px-gutter-lg py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant">
+        <span class="material-symbols-outlined text-body-md text-outline" aria-hidden="true">search</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant">smartshield pack generate --tool nuclei --sample nuclei_sqli.jsonl</span>
+        <span class="font-mono text-mono-sm text-outline ml-gutter-md">Ctrl+K</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm uppercase tracking-wider tabular-nums">
+          <span data-design-text-token="label-sm">Sandbox Passed</span>
+        </span>
+        <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-error-container text-on-error-container border border-error font-label text-label-sm hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">emergency_home</span>
+          <span data-design-text-token="label-sm">Kill Switch</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main IDE Workbench Body -->
+    <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+
+      <!-- Left Activity Bar -->
+      <nav aria-label="Workbench views" class="flex lg:flex-col items-center justify-between lg:justify-start gap-gutter-sm p-gutter-xs bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant lg:w-12 shrink-0">
+        <div class="flex lg:flex-col items-center gap-gutter-xs">
+          <a href="../audit-workbench/AuditApprovalWorkbench.html" aria-label="Audit and Approval Workbench" class="flex items-center justify-center w-10 h-10 rounded-sm text-outline hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">terminal</span>
+          </a>
+          <a href="../add-tool-wizard/AddAnyToolWizard.html" aria-label="Add Any Tool Wizard" aria-current="page" class="flex items-center justify-center w-10 h-10 rounded-sm text-on-surface bg-surface-container border-l-2 border-primary-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_fix_high</span>
+          </a>
+          <a href="../executive-resume/ExecutiveResumeProof.html" aria-label="Executive Resume and Proof" class="flex items-center justify-center w-10 h-10 rounded-sm text-outline hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+          </a>
+          <a href="../tools-arsenal/RedBlueToolsArsenal.html" aria-label="Red and Blue Tools Arsenal" class="flex items-center justify-center w-10 h-10 rounded-sm text-outline hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">extension</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Left Explorer Sidebar: Generated Pack Structure -->
+      <aside class="w-full lg:w-64 bg-surface-container-low border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col shrink-0">
+        <div class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Pack Generator</span>
+          <span class="material-symbols-outlined text-body-md text-outline" aria-hidden="true">add_box</span>
+        </div>
+
+        <div class="p-gutter-sm flex flex-col gap-gutter-md">
+          <div class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-tertiary uppercase">Target Pack</span>
+            <span class="font-mono text-mono-sm text-on-surface">packs/nuclei-scanner/</span>
+            <span class="font-body text-body-sm text-outline">Generated in 18.4s · Sandboxed</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-xs font-label text-label-sm text-outline uppercase tracking-wider">Generated Files</span>
+            <ul class="flex flex-col gap-gutter-xs font-mono text-mono-sm">
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface">
+                <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">code</span>
+                <span>adapter.py</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md text-warning" aria-hidden="true">description</span>
+                <span>action.yaml</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">science</span>
+                <span>test_sample_output.py</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md text-outline" aria-hidden="true">data_object</span>
+                <span>nuclei_sqli.jsonl</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Entity Mapping</span>
+            <span class="font-mono text-mono-sm text-secondary">✓ Asset (URL/Host)</span>
+            <span class="font-mono text-mono-sm text-secondary">✓ Finding (MITRE ID)</span>
+            <span class="font-mono text-mono-sm text-secondary">✓ Evidence (JSONL Ref)</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Wizard & Generated Code Editor -->
+      <main class="flex-1 flex flex-col min-w-0 bg-surface">
+
+        <!-- Top Input Bar for Adding Any Tool -->
+        <section class="p-gutter-lg bg-surface-container-low border-b border-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Add Any Tool Wizard</h1>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Provide a tool name, CLI command, or sample output file. Copilot generates a StackStorm Pack and tests it in a sandbox.
+              </p>
+            </div>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">library_add_check</span>
+              <span data-design-text-token="label-lg">Approve Pack into Library</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-outline uppercase">Tool Name / CLI</span>
+              <span class="font-mono text-mono-md text-on-surface">nuclei -u $TARGET -jsonl</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-outline uppercase">Sample Output File</span>
+              <span class="font-mono text-mono-md text-primary">nuclei_sqli.jsonl (18 KB)</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-outline uppercase">Assigned Risk Tier</span>
+              <span class="font-mono text-mono-md text-warning">active-limited (Staging Only)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Editor Tabs: adapter.py & action.yaml -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col flex-1 min-h-0">
+          <div role="tablist" aria-label="Generated Pack Files" class="flex items-center bg-surface-container-lowest border-b border-outline-variant">
+            <button role="tab" id="tab-adapter" aria-selected="true" aria-controls="panel-adapter" tabindex="0" onclick="switchPackTab(&#39;adapter&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface text-on-surface border-r border-outline-variant border-t-2 border-t-primary-container font-mono text-mono-sm">
+              <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">code</span>
+              <span data-design-text-token="mono-sm">adapter.py</span>
+            </button>
+            <button role="tab" id="tab-action" aria-selected="false" aria-controls="panel-action" tabindex="-1" onclick="switchPackTab(&#39;action&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface border-r border-outline-variant font-mono text-mono-sm">
+              <span class="material-symbols-outlined text-body-md text-warning" aria-hidden="true">description</span>
+              <span data-design-text-token="mono-sm">action.yaml</span>
+            </button>
+          </div>
+
+          <div role="tabpanel" id="panel-adapter" aria-labelledby="tab-adapter" class="flex-1 p-gutter-lg overflow-y-auto bg-surface-container-lowest">
+            <pre class="font-mono text-mono-md text-on-surface leading-relaxed overflow-x-auto"><code><span class="text-outline"> 1 |</span> <span class="text-tertiary">from</span> st2common.runners.base_action <span class="text-tertiary">import</span> Action
+<span class="text-outline"> 2 |</span> <span class="text-tertiary">import</span> json
+<span class="text-outline"> 3 |</span>
+<span class="text-outline"> 4 |</span> <span class="text-tertiary">class</span> <span class="text-warning">NucleiNormalizerAction</span>(Action):
+<span class="text-outline"> 5 |</span>     <span class="text-tertiary">def</span> <span class="text-primary">run</span>(self, raw_jsonl_path, asset_id):
+<span class="text-outline"> 6 |</span>         findings = []
+<span class="text-outline"> 7 |</span>         <span class="text-tertiary">with</span> open(raw_jsonl_path, <span class="text-secondary">&#34;r&#34;</span>, encoding=<span class="text-secondary">&#34;utf-8&#34;</span>) <span class="text-tertiary">as</span> f:
+<span class="text-outline"> 8 |</span>             <span class="text-tertiary">for</span> line <span class="text-tertiary">in</span> f:
+<span class="text-outline"> 9 |</span>                 item = json.loads(line)
+<span class="text-outline">10 |</span>                 findings.append({
+<span class="text-outline">11 |</span>                     <span class="text-secondary">&#34;asset&#34;</span>: asset_id,
+<span class="text-outline">12 |</span>                     <span class="text-secondary">&#34;source_tool&#34;</span>: <span class="text-secondary">&#34;nuclei&#34;</span>,
+<span class="text-outline">13 |</span>                     <span class="text-secondary">&#34;severity&#34;</span>: item.get(<span class="text-secondary">&#34;info&#34;</span>, {}).get(<span class="text-secondary">&#34;severity&#34;</span>, <span class="text-secondary">&#34;medium&#34;</span>),
+<span class="text-outline">14 |</span>                     <span class="text-secondary">&#34;mitre_technique&#34;</span>: <span class="text-secondary">&#34;T1190&#34;</span>,
+<span class="text-outline">15 |</span>                     <span class="text-secondary">&#34;status&#34;</span>: <span class="text-secondary">&#34;confirmed&#34;</span>
+<span class="text-outline">16 |</span>                 })
+<span class="text-outline">17 |</span>         <span class="text-tertiary">return</span> (<span class="text-tertiary">True</span>, {<span class="text-secondary">&#34;findings&#34;</span>: findings})</code></pre>
+          </div>
+
+          <div role="tabpanel" id="panel-action" aria-labelledby="tab-action" hidden class="flex-1 p-gutter-lg overflow-y-auto bg-surface-container-lowest">
+            <pre class="font-mono text-mono-md text-on-surface leading-relaxed overflow-x-auto"><code>name: &#34;nuclei_scan&#34;
+pack: &#34;nuclei-scanner&#34;
+runner_type: &#34;python-script&#34;
+description: &#34;Run Nuclei probe on authorized staging scope and normalize findings&#34;
+enabled: true
+entry_point: &#34;adapter.py&#34;
+parameters:
+  raw_jsonl_path:
+    type: &#34;string&#34;
+    required: true
+  asset_id:
+    type: &#34;string&#34;
+    required: true</code></pre>
+          </div>
+        </div>
+
+        <!-- Bottom Sandbox Test Terminal -->
+        <section class="bg-surface-container-lowest border-t border-outline-variant flex flex-col">
+          <div class="flex items-center justify-between px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant">
+            <span class="font-label text-label-sm text-on-surface uppercase tracking-wider">Sandbox Test Runner</span>
+            <span class="font-mono text-mono-sm text-secondary tabular-nums">4/4 assertions passed in 0.42s</span>
+          </div>
+          <div class="p-gutter-md font-mono text-mono-sm text-on-surface-variant leading-relaxed overflow-x-auto tabular-nums">
+            <div><span class="text-secondary">sandbox@smartshield</span>:<span class="text-primary">~/packs/nuclei-scanner</span>$ pytest test_sample_output.py -v</div>
+            <div class="text-secondary">test_sample_output.py::test_parse_nuclei_jsonl PASSED [ 50%]</div>
+            <div class="text-secondary">test_sample_output.py::test_mitre_entity_schema PASSED [100%]</div>
+            <div class="text-on-surface">[SANDBOX] Untrusted input check: zero shell=True or eval() calls detected in adapter.py.</div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Copilot Assistant Drawer -->
+      <aside class="w-full lg:w-80 bg-surface-container-low border-t lg:border-t-0 lg:border-l border-outline-variant flex flex-col justify-between shrink-0">
+        <div class="flex flex-col">
+          <div class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-tertiary text-headline-md" aria-hidden="true">smart_toy</span>
+              <span class="font-title text-title-sm text-on-surface">SmartShield Copilot</span>
+            </div>
+            <span class="font-mono text-mono-sm text-outline">Pack Builder</span>
+          </div>
+
+          <div class="p-gutter-md flex flex-col gap-gutter-md">
+            <div class="p-gutter-md rounded bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-tertiary">Copilot · Security Review</span>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Generated <span class="font-mono text-on-surface">NucleiNormalizerAction</span> using strict <span class="font-mono text-on-surface">json.loads()</span> parsing. Untrusted sample strings are never passed to a shell.
+              </p>
+              <div class="p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-secondary">
+                Ready for human sign-off. Click Approve Pack into Library to register with StackStorm.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-gutter-md border-t border-outline-variant bg-surface-container">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant">
+            <input type="text" placeholder="Ask Copilot to adjust field mapping..." aria-label="Ask Copilot" class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-on-surface placeholder:text-outline focus:ring-0">
+            <button type="button" aria-label="Send prompt to Copilot" class="text-primary hover:text-on-surface">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">send</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- VS Code Bottom Status Bar -->
+    <footer class="flex flex-wrap items-center justify-between px-gutter-md py-gutter-xs bg-surface-container border-t border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums">
+      <div class="flex items-center gap-gutter-lg">
+        <span class="inline-flex items-center gap-gutter-xs text-secondary">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bolt</span>
+          st2: connected
+        </span>
+        <span>Scope: staging.el-bahdja-erp.dz</span>
+        <span class="text-secondary">Sandbox: Isolated</span>
+      </div>
+      <div class="flex items-center gap-gutter-lg">
+        <span>Python 3.11</span>
+        <span>Pack v0.1.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function switchPackTab(name) {
+      ['adapter', 'action'].forEach(function (t) {
+        var btn = document.getElementById('tab-' + t);
+        var panel = document.getElementById('panel-' + t);
+        var active = t === name;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        panel.hidden = !active;
+        if (active) {
+          btn.classList.add('bg-surface', 'text-on-surface', 'border-t-2', 'border-t-primary-container');
+          btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        } else {
+          btn.classList.remove('bg-surface', 'text-on-surface', 'border-t-2', 'border-t-primary-container');
+          btn.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,646 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit &amp; Approval Workbench — SmartShield IDE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f0e578a7c87d2add===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ACC7FF',
+        'on-primary': '#002F68',
+        'primary-container': '#498FFF',
+        'on-primary-container': '#001B42',
+        'secondary': '#67DF70',
+        'on-secondary': '#00390D',
+        'secondary-container': '#27A640',
+        'on-secondary-container': '#001A03',
+        'tertiary': '#D5BBFF',
+        'on-tertiary': '#41008B',
+        'tertiary-container': '#A875FC',
+        'on-tertiary-container': '#270059',
+        'error': '#FFB4AC',
+        'on-error': '#690007',
+        'error-container': '#93000D',
+        'on-error-container': '#FFDAD6',
+        'warning': '#FABC45',
+        'on-warning': '#422C00',
+        'warning-container': '#5F4100',
+        'on-warning-container': '#FFDEAA',
+        'background': '#131313',
+        'on-background': '#E5E2E1',
+        'surface': '#131313',
+        'surface-dim': '#131313',
+        'surface-bright': '#393939',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1B1B1C',
+        'surface-container': '#202020',
+        'surface-container-high': '#2A2A2A',
+        'surface-container-highest': '#353535',
+        'on-surface': '#E5E2E1',
+        'surface-variant': '#414754',
+        'on-surface-variant': '#C1C6D6',
+        'outline': '#8B909F',
+        'outline-variant': '#414754',
+        'inverse-surface': '#E5E2E1',
+        'inverse-on-surface': '#303030',
+        'inverse-primary': '#005BBF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- VS Code Top Title Bar -->
+    <header class="flex items-center justify-between px-gutter-md py-gutter-xs bg-surface-container-lowest border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">shield_lock</span>
+          <span class="font-title text-title-sm text-on-surface">SmartShield IDE</span>
+        </div>
+        <span class="font-mono text-mono-sm text-outline hidden md:inline">el-bahdja-erp.dz (Staging)</span>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-gutter-sm px-gutter-lg py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant">
+        <span class="material-symbols-outlined text-body-md text-outline" aria-hidden="true">search</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant">st2 run smartshield.sqli_closed_loop target=staging.el-bahdja-erp.dz</span>
+        <span class="font-mono text-mono-sm text-outline ml-gutter-md">Ctrl+K</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm uppercase tracking-wider tabular-nums">
+          <span data-design-text-token="label-sm">Human Gate: Paused</span>
+        </span>
+        <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-error-container text-on-error-container border border-error font-label text-label-sm hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">emergency_home</span>
+          <span data-design-text-token="label-sm">Kill Switch</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main IDE Workbench Body -->
+    <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+
+      <!-- Left Activity Bar -->
+      <nav aria-label="Workbench views" class="flex lg:flex-col items-center justify-between lg:justify-start gap-gutter-sm p-gutter-xs bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant lg:w-12 shrink-0">
+        <div class="flex lg:flex-col items-center gap-gutter-xs">
+          <a href="../audit-workbench/AuditApprovalWorkbench.html" aria-label="Audit and Approval Workbench" aria-current="page" class="relative flex items-center justify-center w-10 h-10 rounded-sm text-on-surface bg-surface-container border-l-2 border-primary-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">terminal</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">1</span>
+            </span>
+          </a>
+          <a href="../add-tool-wizard/AddAnyToolWizard.html" aria-label="Add Any Tool Wizard" class="flex items-center justify-center w-10 h-10 rounded-sm text-outline hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_fix_high</span>
+          </a>
+          <a href="../executive-resume/ExecutiveResumeProof.html" aria-label="Executive Resume and Proof" class="flex items-center justify-center w-10 h-10 rounded-sm text-outline hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+          </a>
+          <a href="../tools-arsenal/RedBlueToolsArsenal.html" aria-label="Red and Blue Tools Arsenal" class="flex items-center justify-center w-10 h-10 rounded-sm text-outline hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">extension</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Left Explorer Sidebar: 7-Step Closed Loop & Files -->
+      <aside class="w-full lg:w-64 bg-surface-container-low border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col shrink-0">
+        <div class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Explorer: Closed Loop</span>
+          <span class="material-symbols-outlined text-body-md text-outline" aria-hidden="true">more_horiz</span>
+        </div>
+
+        <div class="p-gutter-sm flex flex-col gap-gutter-md">
+          <!-- Authorized Scope -->
+          <div class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-secondary uppercase">Scope Verified</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Scope allowlisted" class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums">staging.el-bahdja-erp.dz</span>
+            <span class="font-body text-body-sm text-outline">Auth #DZ-2026-089 · Active-Limited</span>
+          </div>
+
+          <!-- Active Tools Selector & Quick Add -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between px-gutter-xs">
+              <span class="font-label text-label-sm text-outline uppercase tracking-wider">Active Tools (<span id="active-tool-count" class="tabular-nums">3</span>)</span>
+              <button type="button" onclick="toggleAddToolForm()" class="inline-flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded-sm text-primary hover:bg-surface-container font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+                <span>Add Tool</span>
+              </button>
+            </div>
+
+            <!-- Inline Add New Tool Form (hidden by default) -->
+            <form id="add-tool-form" onsubmit="addCustomTool(event)" hidden class="p-gutter-sm rounded bg-surface-container border border-primary-container flex flex-col gap-gutter-xs">
+              <input id="new-tool-name" type="text" required placeholder="Tool name or CLI (e.g. nikto)" aria-label="New tool name or CLI" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+              <div class="flex items-center gap-gutter-xs">
+                <select id="new-tool-team" aria-label="Tool team" class="flex-1 px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+                  <option value="RED">RED</option>
+                  <option value="BLUE">BLUE</option>
+                </select>
+                <button type="submit" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                  Add
+                </button>
+              </div>
+            </form>
+
+            <ul id="tool-selector-list" class="flex flex-col gap-gutter-xs font-mono text-mono-sm">
+              <li class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant">
+                <label class="flex items-center gap-gutter-sm cursor-pointer text-on-surface">
+                  <input type="checkbox" checked onchange="updateToolCount()" class="rounded-sm bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0">
+                  <span>sqlmap-pack</span>
+                </label>
+                <span class="text-error">RED</span>
+              </li>
+              <li class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant">
+                <label class="flex items-center gap-gutter-sm cursor-pointer text-on-surface">
+                  <input type="checkbox" checked onchange="updateToolCount()" class="rounded-sm bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0">
+                  <span>nmap-pack</span>
+                </label>
+                <span class="text-error">RED</span>
+              </li>
+              <li class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container border border-transparent">
+                <label class="flex items-center gap-gutter-sm cursor-pointer text-on-surface-variant">
+                  <input type="checkbox" onchange="updateToolCount()" class="rounded-sm bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0">
+                  <span>nuclei-scanner</span>
+                </label>
+                <span class="text-error">RED</span>
+              </li>
+              <li class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant">
+                <label class="flex items-center gap-gutter-sm cursor-pointer text-on-surface">
+                  <input type="checkbox" checked onchange="updateToolCount()" class="rounded-sm bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0">
+                  <span>wazuh-sensor</span>
+                </label>
+                <span class="text-secondary">BLUE</span>
+              </li>
+              <li class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container border border-transparent">
+                <label class="flex items-center gap-gutter-sm cursor-pointer text-on-surface-variant">
+                  <input type="checkbox" onchange="updateToolCount()" class="rounded-sm bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0">
+                  <span>suricata-ids</span>
+                </label>
+                <span class="text-secondary">BLUE</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 7-Step StackStorm Orquesta Tree -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-xs font-label text-label-sm text-outline uppercase tracking-wider">7-Step Orquesta Run</span>
+            <ul class="flex flex-col gap-gutter-xs font-mono text-mono-sm">
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-secondary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span class="tabular-nums">1. scope_allowlist</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-secondary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span class="tabular-nums">2. sqlmap_red_probe</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-secondary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span class="tabular-nums">3. normalize_finding</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-secondary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span class="tabular-nums">4. llm_draft_wazuh</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-semibold">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">pause_circle</span>
+                <span class="tabular-nums">5. human_gate_diff</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-outline">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">radio_button_unchecked</span>
+                <span class="tabular-nums">6. replay_sqli_attack</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-outline">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">radio_button_unchecked</span>
+                <span class="tabular-nums">7. verify_wazuh_catch</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Open Workspace Files -->
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+            <span class="px-gutter-xs font-label text-label-sm text-outline uppercase tracking-wider">Open Artifacts</span>
+            <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-mono text-mono-sm">
+              <span class="material-symbols-outlined text-body-md text-warning" aria-hidden="true">difference</span>
+              <span>wazuh_100420.diff</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant font-mono text-mono-sm">
+              <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">schema</span>
+              <span>sqli_loop.orquesta.yaml</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant font-mono text-mono-sm">
+              <span class="material-symbols-outlined text-body-md text-error" aria-hidden="true">bug_report</span>
+              <span>FND-2026-014.json</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Editor + Integrated Terminal -->
+      <main class="flex-1 flex flex-col min-w-0 bg-surface">
+
+        <!-- Editor Tabs -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col flex-1 min-h-0">
+          <div role="tablist" aria-label="Open files" class="flex items-center bg-surface-container-lowest border-b border-outline-variant overflow-x-auto">
+            <button role="tab" id="tab-diff" aria-selected="true" aria-controls="panel-diff" tabindex="0" onclick="switchEditorTab(&#39;diff&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface text-on-surface border-r border-outline-variant border-t-2 border-t-primary-container font-mono text-mono-sm shrink-0">
+              <span class="material-symbols-outlined text-body-md text-warning" aria-hidden="true">difference</span>
+              <span data-design-text-token="mono-sm">wazuh_100420.diff</span>
+            </button>
+            <button role="tab" id="tab-yaml" aria-selected="false" aria-controls="panel-yaml" tabindex="-1" onclick="switchEditorTab(&#39;yaml&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface border-r border-outline-variant font-mono text-mono-sm shrink-0">
+              <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">schema</span>
+              <span data-design-text-token="mono-sm">sqli_loop.orquesta.yaml</span>
+            </button>
+          </div>
+
+          <!-- Editor Panel 1: Wazuh Rule Diff & Human Gate -->
+          <div role="tabpanel" id="panel-diff" aria-labelledby="tab-diff" class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg overflow-y-auto">
+            <!-- Operator Orders Command Bar -->
+            <form onsubmit="executeOrder(event)" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary uppercase tracking-wider">Give Order to Active Tools</span>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <button type="button" onclick="setOrderPreset(&#39;Run sqlmap-pack + nmap-pack on /api/v1/orders and verify with wazuh-sensor&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors duration-state-change">
+                    SQLi Full Loop
+                  </button>
+                  <button type="button" onclick="setOrderPreset(&#39;Replay attack payload against Wazuh rule #100420&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors duration-state-change">
+                    Replay Only
+                  </button>
+                  <button type="button" onclick="setOrderPreset(&#39;Run nmap-pack port discovery on staging.el-bahdja-erp.dz&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors duration-state-change">
+                    Port Scan
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-gutter-sm">
+                <div class="flex-1 flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant">
+                  <span class="font-mono text-mono-md text-secondary">&gt;</span>
+                  <input id="operator-order-input" type="text" value="Run sqlmap-pack + nmap-pack on /api/v1/orders and verify with wazuh-sensor" placeholder="Give an order to selected tools (e.g. scan /api/v1/orders with sqlmap)..." aria-label="Give order to active tools" class="w-full bg-transparent border-0 p-0 font-mono text-mono-md text-on-surface placeholder:text-outline focus:ring-0">
+                </div>
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+                  <span data-design-text-token="label-lg">Run Order</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Human Approval Gate Action Card -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-warning rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                    Human Gate: Approve Wazuh Rule #100420
+                  </h1>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-warning">
+                    StackStorm paused at inquiry step · Finding FND-2026-014 (T1190 SQLi on /api/v1/orders)
+                  </p>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-highest transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Reject &amp; Redraft</span>
+                  </button>
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                    <span data-design-text-token="label-lg">Approve &amp; Replay Attack</span>
+                  </button>
+                </div>
+              </header>
+
+              <!-- Inline Diff Code Block -->
+              <div class="rounded bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-gutter-md py-gutter-xs bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-on-surface-variant">/var/ossec/etc/rules/smartshield_sqli.xml</span>
+                  <span class="font-mono text-mono-sm text-tertiary">Drafted by Build-Time LLM (Ollama)</span>
+                </div>
+                <pre class="p-gutter-md font-mono text-mono-md text-on-surface overflow-x-auto leading-relaxed"><code><span class="text-outline"> 12 |   &lt;group name=&#34;smartshield,sqli,t1190,&#34;&gt;</span>
+<span class="text-secondary bg-secondary-container/20 block px-gutter-xs"> 13 | +   &lt;rule id=&#34;100420&#34; level=&#34;12&#34;&gt;</span>
+<span class="text-secondary bg-secondary-container/20 block px-gutter-xs"> 14 | +     &lt;if_sid&gt;31100&lt;/if_sid&gt;</span>
+<span class="text-secondary bg-secondary-container/20 block px-gutter-xs"> 15 | +     &lt;url&gt;/api/v1/orders&lt;/url&gt;</span>
+<span class="text-secondary bg-secondary-container/20 block px-gutter-xs"> 16 | +     &lt;pcre2&gt;(?i)(union\s+select|information_schema|sleep\(\d+\))&lt;/pcre2&gt;</span>
+<span class="text-secondary bg-secondary-container/20 block px-gutter-xs"> 17 | +     &lt;description&gt;SmartShield: SQLi UNION probe detected (T1190)&lt;/description&gt;</span>
+<span class="text-secondary bg-secondary-container/20 block px-gutter-xs"> 18 | +     &lt;mitre&gt;&lt;id&gt;T1190&lt;/id&gt;&lt;/mitre&gt;</span>
+<span class="text-secondary bg-secondary-container/20 block px-gutter-xs"> 19 | +   &lt;/rule&gt;</span>
+<span class="text-outline"> 20 |   &lt;/group&gt;</span></code></pre>
+              </div>
+            </article>
+          </div>
+
+          <!-- Editor Panel 2: Orquesta YAML (Hidden by default) -->
+          <div role="tabpanel" id="panel-yaml" aria-labelledby="tab-yaml" hidden class="flex-1 p-gutter-lg overflow-y-auto">
+            <div class="rounded bg-surface-container-lowest border border-outline-variant p-gutter-md font-mono text-mono-md text-on-surface">
+              <pre><code>version: 1.0
+description: SmartShield 7-step closed-loop SQLi verification
+input:
+  - target_url
+  - auth_token
+tasks:
+  check_scope:
+    action: smartshield.verify_allowlist target=&lt;% ctx().target_url %&gt;
+    next:
+      - when: &lt;% succeeded() %&gt;
+        do: run_sqlmap_probe
+  run_sqlmap_probe:
+    action: sqlmap.scan url=&lt;% ctx().target_url %&gt; risk_tier=active-limited
+    next:
+      - when: &lt;% succeeded() %&gt;
+        do: human_gate_approval
+  human_gate_approval:
+    action: core.ask
+    input:
+      schema:
+        type: object
+        properties:
+          approved: { type: boolean }</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Integrated Terminal -->
+        <section data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="bg-surface-container-lowest border-t border-outline-variant flex flex-col">
+          <div class="flex items-center justify-between px-gutter-md bg-surface-container-low border-b border-outline-variant">
+            <div role="tablist" aria-label="Terminal panels" class="flex items-center gap-gutter-xs">
+              <button role="tab" id="term-tab-1" aria-selected="true" aria-controls="term-panel-1" tabindex="0" onclick="switchTermTab(1)" class="px-gutter-md py-gutter-sm border-b-2 border-primary-container text-on-surface font-label text-label-sm uppercase tracking-wider">
+                <span data-design-text-token="label-sm">Terminal</span>
+              </button>
+              <button role="tab" id="term-tab-2" aria-selected="false" aria-controls="term-panel-2" tabindex="-1" onclick="switchTermTab(2)" class="px-gutter-md py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-sm uppercase tracking-wider">
+                <span data-design-text-token="label-sm">Wazuh Sensors</span>
+              </button>
+              <button role="tab" id="term-tab-3" aria-selected="false" aria-controls="term-panel-3" tabindex="-1" onclick="switchTermTab(3)" class="px-gutter-md py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-sm uppercase tracking-wider">
+                <span data-design-text-token="label-sm">Audit Trail</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-outline">bash · st2</span>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="term-panel-1" aria-labelledby="term-tab-1" class="p-gutter-md font-mono text-mono-sm text-on-surface-variant leading-relaxed overflow-x-auto tabular-nums">
+            <div><span class="text-secondary">operator@smartshield</span>:<span class="text-primary">~/workspace</span>$ st2 execution get 675af2c1e91 --tail</div>
+            <div class="text-outline">[13:41:58.104] [INFO]  step=1 scope_allowlist: target=staging.el-bahdja-erp.dz matched allowlist #DZ-2026-089</div>
+            <div class="text-error">[13:42:03.882] [RED]   step=2 sqlmap_red_probe: CONFIRMED union-based SQLi on parameter &#34;order_id&#34; (T1190)</div>
+            <div class="text-on-surface">[13:42:04.210] [DATA]  step=3 normalize_finding: saved Finding FND-2026-014 (severity=critical, status=confirmed)</div>
+            <div class="text-tertiary">[13:42:07.619] [AI]    step=4 llm_draft_wazuh: generated rule #100420 (status=draft)</div>
+            <div class="text-warning">[13:42:08.002] [GATE]  step=5 human_gate_diff: workflow PAUSED awaiting operator inquiry approval...</div>
+          </div>
+
+          <div role="tabpanel" id="term-panel-2" aria-labelledby="term-tab-2" hidden class="p-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">
+            <div>[SENSOR] wazuh.alert_stream connected to StackStorm trigger smartshield.wazuh_match (0 alerts matched yet — waiting for replay)</div>
+          </div>
+
+          <div role="tabpanel" id="term-panel-3" aria-labelledby="term-tab-3" hidden class="p-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">
+            <div>[AUDIT] 13:41:58 operator=abdo action=launch_loop scope=staging.el-bahdja-erp.dz tier=active-limited</div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Copilot Assistant Drawer -->
+      <aside class="w-full lg:w-80 bg-surface-container-low border-t lg:border-t-0 lg:border-l border-outline-variant flex flex-col justify-between shrink-0">
+        <div class="flex flex-col">
+          <div class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-tertiary text-headline-md" aria-hidden="true">smart_toy</span>
+              <span class="font-title text-title-sm text-on-surface">SmartShield Copilot</span>
+            </div>
+            <span class="font-mono text-mono-sm text-outline">Build-Time LLM</span>
+          </div>
+
+          <div class="p-gutter-md flex flex-col gap-gutter-md">
+            <!-- User Prompt Bubble -->
+            <div class="p-gutter-md rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary">Operator · 13:42</span>
+              <p class="font-body text-body-sm text-on-surface text-pretty">
+                Draft a Wazuh rule for the SQLMap UNION finding on /api/v1/orders without triggering false positives on normal order IDs.
+              </p>
+            </div>
+
+            <!-- Copilot Response -->
+            <div class="p-gutter-md rounded bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-tertiary">Copilot · Rule #100420</span>
+                <span class="font-mono text-mono-sm text-secondary">Syntax Valid</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                I scoped rule <span class="font-mono text-on-surface">#100420</span> to parent SID <span class="font-mono text-on-surface">31100</span> (web access logs) and anchored it to <span class="font-mono text-on-surface">/api/v1/orders</span> with case-insensitive PCRE2 matching for UNION SELECT and SLEEP payloads.
+              </p>
+              <div class="p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant">
+                Next: Click <span class="text-primary">Approve &amp; Replay Attack</span> to deploy this rule and verify Step 7 catch.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copilot Prompt Input -->
+        <div class="p-gutter-md border-t border-outline-variant bg-surface-container">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant">
+            <input type="text" placeholder="Ask Copilot to refine rule #100420..." aria-label="Ask Copilot" class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-on-surface placeholder:text-outline focus:ring-0">
+            <button type="button" aria-label="Send prompt to Copilot" class="text-primary hover:text-on-surface">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">send</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- VS Code Bottom Status Bar -->
+    <footer class="flex flex-wrap items-center justify-between px-gutter-md py-gutter-xs bg-surface-container border-t border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums">
+      <div class="flex items-center gap-gutter-lg">
+        <span class="inline-flex items-center gap-gutter-xs text-secondary">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bolt</span>
+          st2: connected
+        </span>
+        <span>Scope: staging.el-bahdja-erp.dz</span>
+        <span class="text-warning">Gate: 1 Inquiry Pending</span>
+      </div>
+      <div class="flex items-center gap-gutter-lg">
+        <span>Tier: Active-Limited</span>
+        <span>Orquesta v1.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function switchEditorTab(name) {
+      var tabs = ['diff', 'yaml'];
+      tabs.forEach(function (t) {
+        var btn = document.getElementById('tab-' + t);
+        var panel = document.getElementById('panel-' + t);
+        var active = t === name;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        panel.hidden = !active;
+        if (active) {
+          btn.classList.add('bg-surface', 'text-on-surface', 'border-t-2', 'border-t-primary-container');
+          btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        } else {
+          btn.classList.remove('bg-surface', 'text-on-surface', 'border-t-2', 'border-t-primary-container');
+          btn.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        }
+      });
+    }
+
+    function switchTermTab(idx) {
+      [1, 2, 3].forEach(function (i) {
+        var btn = document.getElementById('term-tab-' + i);
+        var panel = document.getElementById('term-panel-' + i);
+        var active = i === idx;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        panel.hidden = !active;
+        if (active) {
+          btn.classList.add('border-primary-container', 'text-on-surface');
+          btn.classList.remove('border-transparent', 'text-on-surface-variant');
+        } else {
+          btn.classList.remove('border-primary-container', 'text-on-surface');
+          btn.classList.add('border-transparent', 'text-on-surface-variant');
+        }
+      });
+    }
+
+    function toggleAddToolForm() {
+      var form = document.getElementById('add-tool-form');
+      form.hidden = !form.hidden;
+      if (!form.hidden) {
+        document.getElementById('new-tool-name').focus();
+      }
+    }
+
+    function updateToolCount() {
+      var checkboxes = document.querySelectorAll('#tool-selector-list input[type="checkbox"]');
+      var count = 0;
+      checkboxes.forEach(function (cb) {
+        var li = cb.closest('li');
+        var label = cb.closest('label');
+        if (cb.checked) {
+          count++;
+          li.classList.add('bg-surface-container', 'border-outline-variant');
+          li.classList.remove('border-transparent');
+          label.classList.add('text-on-surface');
+          label.classList.remove('text-on-surface-variant');
+        } else {
+          li.classList.remove('bg-surface-container', 'border-outline-variant');
+          li.classList.add('border-transparent');
+          label.classList.remove('text-on-surface');
+          label.classList.add('text-on-surface-variant');
+        }
+      });
+      document.getElementById('active-tool-count').textContent = count;
+    }
+
+    function addCustomTool(e) {
+      e.preventDefault();
+      var nameInput = document.getElementById('new-tool-name');
+      var teamSelect = document.getElementById('new-tool-team');
+      var name = nameInput.value.trim();
+      if (!name) return;
+      var team = teamSelect.value;
+      var teamClass = team === 'RED' ? 'text-error' : 'text-secondary';
+      var li = document.createElement('li');
+      li.className = 'flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant';
+      li.innerHTML =
+        '<label class="flex items-center gap-gutter-sm cursor-pointer text-on-surface">' +
+        '<input type="checkbox" checked onchange="updateToolCount()" class="rounded-sm bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" />' +
+        '<span></span>' +
+        '</label>' +
+        '<span class="' + teamClass + '">' + team + '</span>';
+      li.querySelector('span').textContent = name;
+      document.getElementById('tool-selector-list').appendChild(li);
+      nameInput.value = '';
+      document.getElementById('add-tool-form').hidden = true;
+      updateToolCount();
+    }
+
+    function setOrderPreset(text) {
+      document.getElementById('operator-order-input').value = text;
+    }
+
+    function executeOrder(e) {
+      e.preventDefault();
+      var input = document.getElementById('operator-order-input');
+      var order = input.value.trim();
+      if (!order) return;
+      var activeTools = [];
+      document.querySelectorAll('#tool-selector-list li').forEach(function (li) {
+        var cb = li.querySelector('input[type="checkbox"]');
+        if (cb && cb.checked) {
+          activeTools.push(li.querySelector('span').textContent);
+        }
+      });
+      switchTermTab(1);
+      var term = document.getElementById('term-panel-1');
+      var cmdLine = document.createElement('div');
+      cmdLine.className = 'text-primary';
+      cmdLine.textContent = '[ORDER] Dispatching to [' + activeTools.join(', ') + ']: ' + order;
+      var ackLine = document.createElement('div');
+      ackLine.className = 'text-secondary';
+      ackLine.textContent = '[ST2]   Queued Orquesta execution on staging.el-bahdja-erp.dz (scope verified).';
+      term.appendChild(cmdLine);
+      term.appendChild(ackLine);
+    }
+  </script>
+
+
+</body></html>
